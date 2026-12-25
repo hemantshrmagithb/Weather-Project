@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 262" width="1120" height="262" role="img" aria-label="Daylight weather dashboard, sunrise over a mountain lake">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#94ceff"/><stop offset=".68" stop-color="#ffe6c5"/><stop offset="1" stop-color="#77b3dc"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#f3faff"/><stop offset=".35" stop-color="#edf7ff"/><stop offset=".76" stop-color="#edf7ff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1120" height="262" fill="url(#sky)"/>
+<circle cx="863" cy="99" r="58" fill="#fff4cc"/>
+<path fill="#b2b6d4" d="M350 178 630 68 760 136 791 120 878 161 1005 72 1120 116V178Z"/>
+<path fill="#7d9fc9" d="M310 185 570 97 704 157 758 144 847 185ZM890 181 1030 114 1120 134V181Z"/>
+<path fill="#497da6" d="M0 115 600 148 810 203H0ZM953 202 1120 110V202Z"/>
+<path stroke="#fff4d6" stroke-width="3" stroke-linecap="round" d="M837 190h53m-67 8h88m-57 9h34m-70 11h102m-76 12h40"/>
+<path fill="#2a537e" d="M0 152 540 168 810 236 995 262H0ZM1120 165 908 262H1120Z"/>
+<rect width="1120" height="262" fill="url(#mist)"/>
+<g font-family="Arial,sans-serif" fill="#172f52"><text x="62" y="83" font-size="15" letter-spacing="4" font-weight="bold" fill="#365da8">WEATHER DASHBOARD</text><text x="58" y="157" font-size="74" font-weight="bold" letter-spacing="-3">Daylight</text><text x="62" y="204" font-size="22">Current conditions · Next 24 hours · 7-day outlook</text></g>
+</svg>

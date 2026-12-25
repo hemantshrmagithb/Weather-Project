@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daylight • Weather</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1100px,92%);background:#f6f6fb;color:#242440;font:15px system-ui}header,form,nav,.row,article{display:flex;align-items:center}header{gap:24px;padding:30px 0;justify-content:space-between}strong{font-size:24px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}form{position:relative;width:min(45%,450px);background:white;border:1px solid #dedeea;border-radius:30px;padding:0 17px;color:#77778e}input,button{font:inherit;color:inherit;background:none;border:none;padding:12px;cursor:pointer}input{width:100%;cursor:text;color:#242440;outline:none}form:focus-within{border-color:#7764dc}nav{background:#e8e8f2;padding:4px;border-radius:30px}nav button{padding:7px 15px;border-radius:24px;font-weight:600}button[aria-pressed=true]{background:#51459e;color:white}aside{position:absolute;top:110%;left:0;width:100%;z-index:3;background:white;box-shadow:0 10px 40px #24244025;border-radius:16px;overflow:hidden}aside p{padding:0 16px}aside button{display:block;width:100%;text-align:left}aside button:hover,aside button:focus{background:#eeecff}
+section{position:relative;overflow:hidden;background:#464376;border-radius:26px;color:white;padding:34px 4%;isolation:isolate}#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}h1{margin:0 0 5px;font-size:30px;letter-spacing:-1px}small{font-size:14px;opacity:.86}.row{gap:22px;margin:21px 0}b{font-size:84px;font-weight:500;letter-spacing:-5px;line-height:1.1}.row div{line-height:1.8;font-size:18px}article{gap:6%;border-top:1px solid #ffffff42;padding-top:20px}article span{display:grid;gap:5px;font-weight:600;font-size:17px}article small{font-weight:400}#refresh{position:absolute;right:22px;top:22px;color:white;background:#28224c55;border-radius:50%;display:flex}h2{font-size:21px;letter-spacing:-.5px;margin:29px 0 15px}footer{text-align:center;font-size:13px;padding:28px}a{color:inherit}#status:not(:empty){padding:14px;background:#eae7ff;border-radius:15px;margin-bottom:15px}#status button{padding:0 10px;text-decoration:underline}
+@media(max-width:800px){header{flex-wrap:wrap;gap:14px;padding:18px 0}form{order:3;width:100%}article{justify-content:space-between;gap:3px}article span{font-size:14px}small{font-size:12px}b{font-size:62px}.row div{font-size:16px}section{padding:24px 5%}h1{font-size:24px;width:80%}#scene{filter:brightness(.62)}}
+body{background:#f3f5fa;font-variant-numeric:tabular-nums;padding-bottom:10px}
+header{padding:22px 0}section{padding:27px 4%;box-shadow:0 10px 22px #36326013}
+article{max-width:620px;justify-content:space-between;gap:10px}
+.row{margin:17px 0}.row div{font-weight:600}.row small{font-weight:400}
+.panel{background:white;border-radius:22px;border:1px solid #e6e9f2;padding:22px 26px;box-shadow:0 4px 12px #30386104;min-width:0}
+.hourly,.columns{margin-top:20px}
+.columns{display:grid;grid-template-columns:1.22fr 1fr;gap:20px}
+h2{margin:0 0 14px;font-size:19px;font-weight:650}
+.head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.head h2{margin:0 auto 0 0}
+.head button{border-radius:50%;background:#f0effb;color:#5245a1;font:24px/28px system-ui;width:32px;height:32px;padding:0 0 4px}
+.head button:disabled{opacity:.38;cursor:default}
+button:hover:enabled{filter:brightness(.91)}
+#hours{display:flex}
+.hour{flex:1;text-align:center;padding:11px 0;border-radius:15px}
+
+.hour>svg{display:block;margin:5px auto;width:42px;height:42px}
+em{font-style:normal;font-size:19px;font-weight:600;letter-spacing:-.6px}
+.panel small{color:#606982;opacity:1;display:flex;align-items:center;gap:5px;font-weight:500;font-size:13px}
+.hour small{justify-content:center}.hour small:last-child{margin-top:7px;color:#5275ab;font-size:12px}
+.day{display:grid;align-items:center;grid-template-columns:65px 46px 64px 36px 1fr 36px;gap:10px;font-weight:550;height:51px}
+.day+.day{border-top:1px solid #eef0f6}
+.day>svg{width:36px;height:36px}
+.low{text-align:right;color:#737993}
+.track,.track div{height:6px;border-radius:8px;background:#edf0f7}
+.track div{background:linear-gradient(90deg,#9394ed,#ffb06e);min-width:5px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles>div{display:flex;flex-direction:column;justify-content:center;gap:10px;background:#f6f7fc;border-radius:15px;padding:0 18px;height:111px}
+.tiles em{font-size:25px}.tiles em small{display:inline;letter-spacing:0}
+@media(max-width:950px){.columns{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){article{gap:4px}#scene{filter:brightness(.56)}}
+@media(max-width:600px){.tiles{grid-template-columns:1fr 1fr}.panel{padding:16px 12px;border-radius:18px}.day{grid-template-columns:47px 30px 43px 29px 1fr 30px;gap:5px;font-size:13px}.day>svg{width:30px}.day small{font-size:11px;gap:2px}.tiles>div{padding:0 10px;height:94px}.tiles em{font-size:21px}.columns,.hourly{margin-top:14px;gap:14px}.hour>svg{width:36px}.row{gap:14px}article small{font-size:11px}section{padding:22px 4%}h1{overflow-wrap:anywhere}article span{font-size:13px}}
+@media(max-width:360px){article{grid-template-columns:1fr 1fr;display:grid;gap:10px}}
+</style><link rel="stylesheet" href="theme.css?v=local3">
+<div class="aurora" aria-hidden="true"></div><header><strong><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="#365da8"/><circle cx="18" cy="16" r="9" fill="#ffd49b"/><path d="M4 19H32M8 24H28M13 29H23" stroke="#365da8" stroke-width="3"/><path d="M6 21H30M10 26H26" stroke="white" stroke-width="2"/></svg>Daylight</strong><button class="info" aria-label="Data sources" popovertarget="credits">i</button><div id="credits" popover>Weather by <a href="https://open-meteo.com/">Open-Meteo</a><br>Locations by <a href="https://www.geonames.org/">GeoNames</a></div>
+<form><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search city" placeholder="Search for a city" autocomplete="off"><button id="locate" type="button" title="Use this device’s location" aria-label="My location"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4"/></svg><span>My location</span></button><aside></aside></form>
+<div class="controls"><nav><button aria-pressed="true">°C</button><button aria-pressed="false">°F</button></nav>
+<a class="github" href="https://github.com/hemantshrmagithb/Weather-Project" target="_blank" rel="noopener noreferrer" aria-label="Open Weather Project on GitHub in a new tab" title="View on GitHub">
+<svg aria-hidden="true" width="21" height="21" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8Z"/></svg></a></div></header>
+<div id="status" role="status"></div><main></main>
+
+<script src="landscape.js?v=local3"></script><script src="instruments.js"></script><script src="app.js?v=local3"></script></html>
